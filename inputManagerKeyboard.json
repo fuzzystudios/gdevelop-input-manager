@@ -10,7 +10,7 @@
   "name": "inputManagerKeyboard",
   "previewIconUrl": "https://asset-resources.gdevelop.io/public-resources/Icons/Glyphster Pack/Master/SVG/Videogames/235773c5d3614f23af9b1e222846e5085700b3d71544f3d21a1847fd5c39241b_Videogames_gamer_joystick_controller.svg",
   "shortDescription": "A robust input manager that simplifies the use of keyboard inputs.",
-  "version": "0.0.2",
+  "version": "0.0.4",
   "description": [
     "This version of the input manager is meant to automatically handle the inputs of keyboards.",
     "",
@@ -1685,6 +1685,22 @@
         {
           "type": "BuiltinCommonInstructions::Standard",
           "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "inputManagerKeyboard::clear_unmapped_inputs"
+              },
+              "parameters": [
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
           "actions": [],
           "events": [
             {
@@ -1745,7 +1761,7 @@
               "actions": [
                 {
                   "type": {
-                    "value": "inputManagerFull::record_last_mouse_key_pressed"
+                    "value": "inputManagerKeyboard::record_last_mouse_key_pressed"
                   },
                   "parameters": [
                     "",
@@ -1757,6 +1773,7 @@
           ]
         },
         {
+          "folded": true,
           "type": "BuiltinCommonInstructions::ForEachChildVariable",
           "iterableVariableName": "player",
           "valueIteratorVariableName": "PlayerValues",
@@ -1971,7 +1988,7 @@
                                 },
                                 {
                                   "type": {
-                                    "value": "inputManagerFull::mouse_detection"
+                                    "value": "inputManagerKeyboard::mouse_detection"
                                   },
                                   "parameters": [
                                     "",
@@ -2116,7 +2133,7 @@
                         {
                           "type": {
                             "inverted": true,
-                            "value": "inputManagerFull::mouse_detection"
+                            "value": "inputManagerKeyboard::mouse_detection"
                           },
                           "parameters": [
                             "",
@@ -2334,7 +2351,7 @@
                                 },
                                 {
                                   "type": {
-                                    "value": "inputManagerFull::mouse_detection"
+                                    "value": "inputManagerKeyboard::mouse_detection"
                                   },
                                   "parameters": [
                                     "",
@@ -2436,7 +2453,7 @@
                         {
                           "type": {
                             "inverted": true,
-                            "value": "inputManagerFull::mouse_detection"
+                            "value": "inputManagerKeyboard::mouse_detection"
                           },
                           "parameters": [
                             "",
@@ -4676,6 +4693,125 @@
       },
       "parameters": [],
       "objectGroups": []
+    },
+    {
+      "description": "Clear unmapped inputs from controller and keyboard bindings",
+      "fullName": "clear unmapped inputs",
+      "functionType": "Action",
+      "name": "clear_unmapped_inputs",
+      "private": true,
+      "sentence": "Clear unmapped inputs from controller and keyboard bindings",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "player",
+          "valueIteratorVariableName": "Variable",
+          "keyIteratorVariableName": "playerNo",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[playerNo].inputListController",
+              "valueIteratorVariableName": "currentParsedInput",
+              "keyIteratorVariableName": "currentParsedInputName",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "currentParsedInput",
+                    "=",
+                    "\"\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "RemoveVariableChild"
+                  },
+                  "parameters": [
+                    "player[playerNo].inputListController",
+                    "currentParsedInputName"
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentParsedInput",
+                  "persistentUuid": "133f6a53-fc7f-4bca-9225-6e9e6332fbdc",
+                  "type": "string",
+                  "value": ""
+                },
+                {
+                  "name": "currentParsedInputName",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[playerNo].inputListKeyboard",
+              "valueIteratorVariableName": "currentParsedInput",
+              "keyIteratorVariableName": "currentParsedInputName",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "currentParsedInput",
+                    "=",
+                    "\"\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "RemoveVariableChild"
+                  },
+                  "parameters": [
+                    "player[playerNo].inputListKeyboard",
+                    "currentParsedInputName"
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentParsedInput",
+                  "persistentUuid": "133f6a53-fc7f-4bca-9225-6e9e6332fbdc",
+                  "type": "string",
+                  "value": ""
+                },
+                {
+                  "name": "currentParsedInputName",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "playerNo",
+              "persistentUuid": "a78a337a-ef3c-432a-9de3-833bbc21204f",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Variable",
+              "type": "structure",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
     }
   ],
   "eventsFunctionsFolderStructure": {
@@ -4758,6 +4894,9 @@
         "functionName": "onScenePreEvents"
       },
       {
+        "functionName": "clear_unmapped_inputs"
+      },
+      {
         "functionName": "set_structure_variable_to_another"
       },
       {
@@ -4769,11 +4908,5 @@
     ]
   },
   "eventsBasedBehaviors": [],
-  "eventsBasedObjects": [],
-  "requiredExtensions": [
-    {
-      "extensionName": "inputManagerFull",
-      "extensionVersion": "0.0.2"
-    }
-  ]
+  "eventsBasedObjects": []
 }
