@@ -1773,7 +1773,6 @@
           ]
         },
         {
-          "folded": true,
           "type": "BuiltinCommonInstructions::ForEachChildVariable",
           "iterableVariableName": "player",
           "valueIteratorVariableName": "PlayerValues",
@@ -2096,92 +2095,8 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "value": "VariableChildExists2"
-                          },
-                          "parameters": [
-                            "player[PlayerNo].inputListController",
-                            "currentInputName"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "value": "VariableChildExists2"
-                          },
-                          "parameters": [
-                            "player[PlayerNo].inputListKeyboard",
-                            "currentInputName"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "inputManagerKeyboard::mouse_detection"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "KeyFromTextPressed"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "BuiltinCommonInstructions::Or"
-                          },
-                          "parameters": [],
-                          "subInstructions": [
-                            {
-                              "type": {
-                                "value": "BooleanVariable"
-                              },
-                              "parameters": [
-                                "keyboardReserved",
-                                "=",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberVariable"
-                              },
-                              "parameters": [
-                                "keyboardReservation",
-                                "=",
-                                "PlayerNo"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {
@@ -2442,66 +2357,8 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "inputManagerKeyboard::mouse_detection"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "KeyFromTextPressed"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "BuiltinCommonInstructions::Or"
-                          },
-                          "parameters": [],
-                          "subInstructions": [
-                            {
-                              "type": {
-                                "value": "BooleanVariable"
-                              },
-                              "parameters": [
-                                "keyboardReserved",
-                                "=",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberVariable"
-                              },
-                              "parameters": [
-                                "keyboardReservation",
-                                "=",
-                                "PlayerNo"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {

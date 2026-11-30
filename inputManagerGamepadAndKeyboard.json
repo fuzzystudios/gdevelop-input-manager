@@ -1774,7 +1774,6 @@
           ]
         },
         {
-          "folded": true,
           "type": "BuiltinCommonInstructions::ForEachChildVariable",
           "iterableVariableName": "player",
           "valueIteratorVariableName": "PlayerValues",
@@ -2108,104 +2107,8 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "value": "VariableChildExists2"
-                          },
-                          "parameters": [
-                            "player[PlayerNo].inputListController",
-                            "currentInputName"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "Gamepads::C_Button_pressed"
-                          },
-                          "parameters": [
-                            "",
-                            "PlayerNo+1",
-                            "player[PlayerNo].inputListController[currentInputName]",
-                            ""
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "value": "VariableChildExists2"
-                          },
-                          "parameters": [
-                            "player[PlayerNo].inputListKeyboard",
-                            "currentInputName"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "inputManagerGamepadAndKeyboard::mouse_detection"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "KeyFromTextPressed"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "BuiltinCommonInstructions::Or"
-                          },
-                          "parameters": [],
-                          "subInstructions": [
-                            {
-                              "type": {
-                                "value": "BooleanVariable"
-                              },
-                              "parameters": [
-                                "keyboardReserved",
-                                "=",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberVariable"
-                              },
-                              "parameters": [
-                                "keyboardReservation",
-                                "=",
-                                "PlayerNo"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {
@@ -2489,91 +2392,8 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "inverted": true,
-                        "value": "Gamepads::C_Button_pressed"
-                      },
-                      "parameters": [
-                        "",
-                        "PlayerNo+1",
-                        "player[PlayerNo].inputListController[currentInputName]",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "inverted": true,
-                        "value": "Gamepads::C_Axis_pushed"
-                      },
-                      "parameters": [
-                        "",
-                        "PlayerNo+1",
-                        "\"Left\"",
-                        "joystick[currentInputName]",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "inputManagerGamepadAndKeyboard::mouse_detection"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "KeyFromTextPressed"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "BuiltinCommonInstructions::Or"
-                          },
-                          "parameters": [],
-                          "subInstructions": [
-                            {
-                              "type": {
-                                "value": "BooleanVariable"
-                              },
-                              "parameters": [
-                                "keyboardReserved",
-                                "=",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberVariable"
-                              },
-                              "parameters": [
-                                "keyboardReservation",
-                                "=",
-                                "PlayerNo"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {
