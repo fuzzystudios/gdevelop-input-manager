@@ -1773,7 +1773,6 @@
           ]
         },
         {
-          "folded": true,
           "type": "BuiltinCommonInstructions::ForEachChildVariable",
           "iterableVariableName": "player",
           "valueIteratorVariableName": "PlayerValues",
@@ -2107,104 +2106,9 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "inverted": true,
-                        "value": "SpriteMultitouchJoystick::IsButtonPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "PlayerNo+1",
-                        "currentInputName",
-                        "joystick[currentInputName]"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "value": "VariableChildExists2"
-                          },
-                          "parameters": [
-                            "player[PlayerNo].inputListController",
-                            "currentInputName"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "value": "VariableChildExists2"
-                          },
-                          "parameters": [
-                            "player[PlayerNo].inputListKeyboard",
-                            "currentInputName"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "inputManagerMultitouchAndKeyboard::mouse_detection"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "KeyFromTextPressed"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "BuiltinCommonInstructions::Or"
-                          },
-                          "parameters": [],
-                          "subInstructions": [
-                            {
-                              "type": {
-                                "value": "BooleanVariable"
-                              },
-                              "parameters": [
-                                "keyboardReserved",
-                                "=",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberVariable"
-                              },
-                              "parameters": [
-                                "keyboardReservation",
-                                "=",
-                                "PlayerNo"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
+                  "folded": true,
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {
@@ -2488,91 +2392,9 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "inverted": true,
-                        "value": "inputManagerMultitouchAndKeyboard::multitouch_joystick_inclusive_direction_mapping"
-                      },
-                      "parameters": [
-                        "",
-                        "PlayerNo+1",
-                        "\"Primary\"",
-                        "joystick[currentInputName]",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "inverted": true,
-                        "value": "SpriteMultitouchJoystick::IsButtonPressed"
-                      },
-                      "parameters": [
-                        "",
-                        "PlayerNo+1",
-                        "currentInputName",
-                        "joystick[currentInputName]"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::And"
-                      },
-                      "parameters": [],
-                      "subInstructions": [
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "inputManagerMultitouchAndKeyboard::mouse_detection"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "inverted": true,
-                            "value": "KeyFromTextPressed"
-                          },
-                          "parameters": [
-                            "",
-                            "player[PlayerNo].inputListKeyboard[currentInputName]"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "BuiltinCommonInstructions::Or"
-                          },
-                          "parameters": [],
-                          "subInstructions": [
-                            {
-                              "type": {
-                                "value": "BooleanVariable"
-                              },
-                              "parameters": [
-                                "keyboardReserved",
-                                "=",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberVariable"
-                              },
-                              "parameters": [
-                                "keyboardReservation",
-                                "=",
-                                "PlayerNo"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
+                  "folded": true,
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {
@@ -5488,7 +5310,7 @@
   "requiredExtensions": [
     {
       "extensionName": "SpriteMultitouchJoystick",
-      "extensionVersion": "1.9.3"
+      "extensionVersion": "1.9.4"
     }
   ]
 }
