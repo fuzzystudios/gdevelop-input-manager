@@ -1,0 +1,6 @@
+git add .
+git commit
+cd ..
+butler push --ignore "example project" --ignore ".gitignore" --ignore "*.ps1" "input managers" fuzzystudios/input-manager-for-gdevelop:source 
+butler push "input managers/readme.md" fuzzystudios/input-manager-for-gdevelop:readme
+butler push "input managers/example project" fuzzystudios/input-manager-for-gdevelop:example
