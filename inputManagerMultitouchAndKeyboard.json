@@ -93,6 +93,10 @@
     "",
     "You have the option to use the primary/left analog input as a dpad, You can get directional input angles (including on speficic axes), and you can get precise analog input from both multitouch controls and gamepad, simultaneously."
   ],
+  "origin": {
+    "identifier": "inputManagerMultitouchAndKeyboard",
+    "name": "imported-file"
+  },
   "tags": [],
   "authorIds": [
     "m4hBMBTUilft4s1V4FQQPakVDGx1"
@@ -3887,6 +3891,40 @@
       "sentence": "",
       "events": [
         {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "if (gdjs._inputManager){",
+            "    return;",
+            "}",
+            "gdjs._inputManager = {}",
+            "function cleanClone(sender, receiver) {",
+            "    if (receiver.getType() == sender.getType()) {",
+            "        console.log(\"The two are of the same type (\" + sender.getType() + \"). The sender will now overwrite the receiver.\")",
+            "        if (sender.isPrimitive()) {",
+            "            //receiver.setValue(sender.getValue())",
+            "            gdjs.Variable.copy(sender, receiver, false)",
+            "            console.log(\"The receiver value is now\" + '\"' + receiver.getValue() + '\"' + \".\")",
+            "        }",
+            "        else {",
+            "            //receiver.replaceChildren(sender.getAllChildren())",
+            "            gdjs.Variable.copy(sender, receiver, false)",
+            "            console.log(\"Successfully cloned structure/array.\")",
+            "",
+            "        }",
+            "    }",
+            "    else {",
+            "        console.log(\"The two variables are not of the same type. The sender will not overwrite the receiver.\")",
+            "    }",
+            "",
+            "}",
+            "",
+            "gdjs._inputManager.clone = cleanClone"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        },
+        {
           "type": "BuiltinCommonInstructions::Repeat",
           "repeatExpression": "4",
           "conditions": [],
@@ -3928,37 +3966,6 @@
               ]
             }
           ]
-        },
-        {
-          "type": "BuiltinCommonInstructions::JsCode",
-          "inlineCode": [
-            "runtimeScene.__inputManager = {}",
-            "function cleanClone(sender, receiver) {",
-            "    if (receiver.getType() == sender.getType()) {",
-            "        console.log(\"The two are of the same type (\" + sender.getType() + \"). The sender will now overwrite the receiver.\")",
-            "        if (sender.isPrimitive()) {",
-            "            //receiver.setValue(sender.getValue())",
-            "            gdjs.Variable.copy(sender, receiver, false)",
-            "            console.log(\"The receiver value is now\" + '\"' + receiver.getValue() + '\"' + \".\")",
-            "        }",
-            "        else {",
-            "            //receiver.replaceChildren(sender.getAllChildren())",
-            "            gdjs.Variable.copy(sender, receiver, false)",
-            "            console.log(\"Successfully cloned structure/array.\")",
-            "",
-            "        }",
-            "    }",
-            "    else {",
-            "        console.log(\"The two variables are not of the same type. The sender will not overwrite the receiver.\")",
-            "    }",
-            "",
-            "}",
-            "",
-            "runtimeScene.__inputManager.clone = cleanClone"
-          ],
-          "parameterObjects": "",
-          "useStrict": true,
-          "eventsSheetExpanded": false
         }
       ],
       "parameters": [],
@@ -4152,7 +4159,7 @@
           "inlineCode": [
             "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerMultitouchAndKeyboard\").get(\"inputlist\")",
             "var newInputList = eventsFunctionContext.getArgument(\"chosenArray\")",
-            "runtimeScene.__inputManager.clone(newInputList,inputlist)"
+            "gdjs._inputManager.clone(newInputList,inputlist)"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -4187,7 +4194,7 @@
             "var player = eventsFunctionContext.getArgument(\"playerNo\")-1",
             "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerMultitouchAndKeyboard\").get(\"player\").getChildAt(player).getChild(\"inputListKeyboard\")",
             "var newInputList = eventsFunctionContext.getArgument(\"chosenStruct\")",
-            "runtimeScene.__inputManager.clone(newInputList,inputlist)"
+            "gdjs._inputManager.clone(newInputList,inputlist)"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -4227,7 +4234,7 @@
           "inlineCode": [
             "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerMultitouchAndKeyboard\").get(\"inputlist\")",
             "var newInputList = eventsFunctionContext.getArgument(\"chosenArray\")",
-            "runtimeScene.__inputManager.clone(inputlist,newInputList)"
+            "gdjs._inputManager.clone(inputlist,newInputList)"
           ],
           "parameterObjects": "",
           "useStrict": true,
@@ -4262,7 +4269,7 @@
             "var player = eventsFunctionContext.getArgument(\"playerNo\")-1",
             "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerMultitouchAndKeyboard\").get(\"player\").getChildAt(player).getChild(\"inputListKeyboard\")",
             "var newInputList = eventsFunctionContext.getArgument(\"chosenStruct\")",
-            "runtimeScene.__inputManager.clone(inputlist,newInputList)"
+            "gdjs._inputManager.clone(inputlist,newInputList)"
           ],
           "parameterObjects": "",
           "useStrict": true,
